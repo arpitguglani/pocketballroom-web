@@ -97,7 +97,7 @@
     <section class="hero">
       <div class="container">
         <div class="hero-intro">
-          <p class="eyebrow">Android &amp; Wear OS</p>
+          <p class="eyebrow">Phone &amp; Smartwatch</p>
           <h1 class="hero-title">Know the dance.<br>See your steps.<br><em>Feel the beat.</em></h1>
           <p class="hero-sub">The quiet ballroom companion for Friday socials.</p>
 
@@ -129,7 +129,7 @@
                   <div class="hero-dance-row">
                     <div class="hero-dance-heading">
                       <div class="party-dance-name" id="hero-dance-name">Slow Waltz</div>
-                      <div class="hero-subline tabular" id="hero-subline">1 · 2 · 3 · Travel · 90 BPM</div>
+                      <div class="hero-subline tabular" id="hero-subline">1 · 2 · 3 · 90 BPM · Travel</div>
                     </div>
                     <span class="confidence-pill tabular" id="hero-confidence">96%</span>
                   </div>
@@ -224,7 +224,7 @@
             <div class="song-match-row">
               <div>
                 <div class="song-title">Smooth Pop Crossover</div>
-                <div class="song-artist tabular" id="f1-bpm-readout">122 BPM · 4/4</div>
+                <div class="song-artist tabular with-beat" id="f1-bpm-readout"><span class="f1-beat-dot" id="f1-beat-dot" aria-hidden="true"></span><span id="f1-bpm-text">122 BPM · 4/4</span></div>
               </div>
               <span class="match-badge" id="feel-match-badge">Cha-Cha · 88%</span>
             </div>
@@ -279,6 +279,18 @@
                 </div>
                 <div class="player-step-title">Cross-Body Lead — ★ Tonight</div>
                 <div class="player-step-sub tabular" id="speed-readout">Looping muted at 0.75x speed</div>
+                <div class="cadence-row tabular" id="f2-cadence-row" aria-hidden="true">
+                  <span class="cadence-beat is-beat1 is-active" data-count="1">1</span>
+                  <span class="cadence-beat" data-count="2">2</span>
+                  <span class="cadence-beat" data-count="3">3</span>
+                  <span class="cadence-gap">·</span>
+                  <span class="cadence-beat" data-count="5">5</span>
+                  <span class="cadence-beat" data-count="6">6</span>
+                  <span class="cadence-beat" data-count="7">7</span>
+                </div>
+                <div class="player-loop-track" aria-hidden="true">
+                  <div class="player-loop-fill" id="f2-loop-fill"></div>
+                </div>
               </div>
 
               <div class="player-cue-strip">
@@ -316,12 +328,14 @@
         </div>
 
         <div class="oled-stage">
-          <div class="oled-watch-dial oled-watch-dial-lg">
-            <span class="watch-label">Wear OS</span>
+          <button type="button" class="oled-watch-dial oled-watch-dial-lg" id="oled-watch-dial" aria-label="Tap on Beat 1 to snap watch pulse">
+            <span class="watch-label" id="oled-watch-label">Wear OS</span>
+            <span class="oled-beat-num tabular" id="oled-beat-num">1</span>
             <strong class="oled-mode-title" id="oled-mode-title">Slow · Quick · Quick</strong>
             <span class="oled-mode-sub" id="oled-mode-sub">Buzzes match your dance footwork</span>
             <div class="oled-rhythm-bar" id="oled-rhythm-bar" aria-hidden="true"></div>
-          </div>
+            <span class="oled-tap-hint" id="oled-tap-hint">Tap on 1</span>
+          </button>
 
           <div class="oled-modes" role="group" aria-label="Watch haptic modes">
             <button type="button" class="oled-mode-pill active" data-watch-mode="steps">Steps</button>

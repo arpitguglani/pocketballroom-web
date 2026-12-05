@@ -300,7 +300,7 @@
     }
 
     elDanceName.textContent = d.name;
-    if (elSubline) elSubline.textContent = `${d.watchCue} · ${d.lane} · ${bpm} BPM`;
+    if (elSubline) elSubline.textContent = `${d.watchCue} · ${bpm} BPM · ${d.lane}`;
     if (elConfidence) {
       elConfidence.textContent = d.confidence;
       elConfidence.classList.toggle("is-likely", d.isLikely);
@@ -426,19 +426,56 @@
   let f1Feel = "chacha";
   let f1Octave = 1;
   let f1Saved = false;
+  let f1Visible = false;
+  let f1Beat = 1;
+  let f1Timer = null;
+  let f1ClearTimer = null;
 
   const feelBadge = document.getElementById("feel-match-badge");
   const feelNote = document.getElementById("feel-match-note");
-  const f1BpmReadout = document.getElementById("f1-bpm-readout");
+  const f1BpmText = document.getElementById("f1-bpm-text");
+  const f1BeatDot = document.getElementById("f1-beat-dot");
   const f1BookmarkBtn = document.getElementById("f1-bookmark-btn");
   const f1BookmarkLabel = document.getElementById("f1-bookmark-label");
+
+  function stopF1Pulse() {
+    if (f1Timer) clearInterval(f1Timer);
+    if (f1ClearTimer) clearTimeout(f1ClearTimer);
+    f1Timer = null;
+    f1ClearTimer = null;
+    if (f1BeatDot) f1BeatDot.classList.remove("is-beat1", "is-tick");
+  }
+
+  function pulseF1Dot() {
+    if (!f1BeatDot) return;
+    const isBeat1 = f1Beat === 1;
+    f1BeatDot.classList.remove("is-beat1", "is-tick");
+    void f1BeatDot.offsetWidth;
+    f1BeatDot.classList.add(isBeat1 ? "is-beat1" : "is-tick");
+    if (f1ClearTimer) clearTimeout(f1ClearTimer);
+    f1ClearTimer = setTimeout(() => {
+      if (f1BeatDot) f1BeatDot.classList.remove("is-beat1", "is-tick");
+    }, 160);
+    f1Beat = f1Beat >= 4 ? 1 : f1Beat + 1;
+  }
+
+  function startF1Pulse() {
+    stopF1Pulse();
+    if (!f1Visible || prefersReducedMotion || !f1BeatDot) return;
+    const bpm = f1Octave === 0.5 ? 61 : 122;
+    const intervalMs = Math.round(60000 / bpm);
+    f1Beat = 1;
+    pulseF1Dot();
+    f1Timer = setInterval(pulseF1Dot, intervalMs);
+  }
 
   function renderFeature1() {
     const info = FEEL_MAP[f1Feel];
     const bpm = f1Octave === 0.5 ? 61 : 122;
     if (feelBadge) feelBadge.textContent = info.badge;
     if (feelNote) feelNote.textContent = `${info.note} · ${bpm} BPM`;
-    if (f1BpmReadout) f1BpmReadout.textContent = `${bpm} BPM · 4/4`;
+    if (f1BpmText) f1BpmText.textContent = `${bpm} BPM · 4/4`;
+    startF1Pulse();
   }
 
   document.querySelectorAll("[data-feel]").forEach((chip) => {
@@ -467,12 +504,50 @@
     });
   }
 
-  /* ---------- Interactive Speed & Role Cue Demo (Chapter 2) ---------- */
+  /* ---------- Interactive Speed, Cadence Loop & Role Cue Demo (Chapter 2) ---------- */
   const speedReadout = document.getElementById("speed-readout");
+  const f2CadenceBeats = Array.from(document.querySelectorAll("#f2-cadence-row .cadence-beat"));
+  const f2LoopFill = document.getElementById("f2-loop-fill");
+  let f2Speed = 0.75;
+  let f2Visible = false;
+  let f2StepIdx = 0;
+  let f2Timer = null;
+
+  function renderF2CadenceStep(idx) {
+    if (!f2CadenceBeats.length) return;
+    f2CadenceBeats.forEach((el, i) => {
+      el.classList.toggle("is-active", i === idx);
+    });
+    if (f2LoopFill) {
+      f2LoopFill.style.width = `${Math.round(((idx + 1) / f2CadenceBeats.length) * 100)}%`;
+    }
+  }
+
+  function stopF2Cadence() {
+    if (f2Timer) clearInterval(f2Timer);
+    f2Timer = null;
+  }
+
+  function startF2Cadence() {
+    stopF2Cadence();
+    renderF2CadenceStep(f2StepIdx);
+    if (!f2Visible || prefersReducedMotion || !f2CadenceBeats.length) return;
+    const stepMs = Math.round(375 / f2Speed);
+    f2Timer = setInterval(() => {
+      f2StepIdx = (f2StepIdx + 1) % f2CadenceBeats.length;
+      renderF2CadenceStep(f2StepIdx);
+    }, stepMs);
+  }
+
   document.querySelectorAll("[data-speed]").forEach((pill) => {
     pill.addEventListener("click", () => {
       document.querySelectorAll("[data-speed]").forEach((p) => p.classList.toggle("active", p === pill));
       if (speedReadout) speedReadout.textContent = `Looping muted at ${pill.dataset.speed} speed`;
+      const parsed = parseFloat(pill.dataset.speed);
+      if (!Number.isNaN(parsed) && parsed > 0) {
+        f2Speed = parsed;
+        startF2Cadence();
+      }
     });
   });
 
@@ -512,34 +587,130 @@
       pips: ["is-beat1", "", "", ""]
     }
   };
+  const oledDial = document.getElementById("oled-watch-dial");
+  const oledBeatNum = document.getElementById("oled-beat-num");
   const oledTitle = document.getElementById("oled-mode-title");
   const oledSub = document.getElementById("oled-mode-sub");
   const oledRhythmBar = document.getElementById("oled-rhythm-bar");
+  const oledTapHint = document.getElementById("oled-tap-hint");
   const oledFadeToggle = document.getElementById("oled-fade-toggle");
   const oledFadeLabel = document.getElementById("oled-fade-label");
+  let f3Mode = "steps";
   let f3FadeOn = false;
+  let f3Visible = false;
+  let f3Beat = 1;
+  let f3BarCount = 0;
+  let f3DancingFree = false;
+  let f3Timer = null;
 
-  function renderRhythmBar(modeKey) {
+  function renderRhythmBar(modeKey, currentIdx = -1) {
     if (!oledRhythmBar) return;
     const info = WATCH_MODES[modeKey];
     if (!info) return;
     oledRhythmBar.innerHTML = info.pips
-      .map((cls) => `<span class="rhythm-pip${cls ? " " + cls : ""}"></span>`)
+      .map((cls, idx) => {
+        const cur = idx === currentIdx ? " is-current" : "";
+        return `<span class="rhythm-pip${cls ? " " + cls : ""}${cur}"></span>`;
+      })
       .join("");
+  }
+
+  function stopF3Watch() {
+    if (f3Timer) clearInterval(f3Timer);
+    f3Timer = null;
+  }
+
+  function applyF3IdleText() {
+    const info = WATCH_MODES[f3Mode];
+    if (oledTitle) oledTitle.textContent = info.title;
+    if (oledSub) oledSub.textContent = info.sub;
+    if (oledTapHint) oledTapHint.textContent = "Tap on 1";
+  }
+
+  function renderF3WatchBeat() {
+    if (!oledDial) return;
+    if (f3DancingFree) {
+      oledDial.classList.remove("pulse-beat1", "pulse-tick", "is-fading");
+      oledDial.classList.add("is-dancing-free");
+      if (oledBeatNum) {
+        oledBeatNum.textContent = "✓";
+        oledBeatNum.classList.remove("is-beat1");
+      }
+      if (oledTitle) oledTitle.textContent = "Dancing free";
+      if (oledSub) oledSub.textContent = "Haptics faded out — tap to re-sync";
+      if (oledTapHint) oledTapHint.textContent = "Tap to restart";
+      renderRhythmBar(f3Mode, -1);
+      return;
+    }
+
+    oledDial.classList.remove("is-dancing-free", "pulse-beat1", "pulse-tick", "is-fading");
+    void oledDial.offsetWidth;
+
+    const isBeat1 = f3Beat === 1;
+    if (f3FadeOn && f3BarCount >= 2) {
+      oledDial.classList.add("is-fading");
+    }
+
+    if (isBeat1) {
+      oledDial.classList.add("pulse-beat1");
+    } else if (f3Mode === "steps") {
+      if (f3Beat >= 3) oledDial.classList.add("pulse-tick");
+    } else if (f3Mode === "beats") {
+      oledDial.classList.add("pulse-tick");
+    }
+
+    if (oledBeatNum) {
+      oledBeatNum.textContent = String(f3Beat);
+      oledBeatNum.classList.toggle("is-beat1", isBeat1);
+    }
+    applyF3IdleText();
+    renderRhythmBar(f3Mode, f3Beat - 1);
+  }
+
+  function startF3Watch(snapToOne = false) {
+    stopF3Watch();
+    if (snapToOne) {
+      f3Beat = 1;
+      f3BarCount = 0;
+      f3DancingFree = false;
+    }
+    renderF3WatchBeat();
+    if (!f3Visible || prefersReducedMotion || !oledDial) return;
+
+    f3Timer = setInterval(() => {
+      if (f3DancingFree) return;
+      if (f3Beat >= 4) {
+        f3Beat = 1;
+        f3BarCount += 1;
+        if (f3FadeOn && f3BarCount >= 3) {
+          f3DancingFree = true;
+          renderF3WatchBeat();
+          stopF3Watch();
+          return;
+        }
+      } else {
+        f3Beat += 1;
+      }
+      renderF3WatchBeat();
+    }, 540);
+  }
+
+  if (oledDial) {
+    oledDial.addEventListener("click", () => {
+      startF3Watch(true);
+    });
   }
 
   document.querySelectorAll("[data-watch-mode]").forEach((pill) => {
     pill.addEventListener("click", () => {
       const key = pill.dataset.watchMode;
-      const info = WATCH_MODES[key];
-      if (!info) return;
+      if (!WATCH_MODES[key]) return;
+      f3Mode = key;
       document.querySelectorAll("[data-watch-mode]").forEach((p) => p.classList.toggle("active", p === pill));
-      if (oledTitle) oledTitle.textContent = info.title;
-      if (oledSub) oledSub.textContent = info.sub;
-      renderRhythmBar(key);
+      startF3Watch(true);
     });
   });
-  renderRhythmBar("steps");
+  renderRhythmBar("steps", 0);
 
   if (oledFadeToggle && oledFadeLabel) {
     oledFadeToggle.addEventListener("click", () => {
@@ -549,7 +720,46 @@
       oledFadeLabel.textContent = f3FadeOn
         ? "Fades softly after 8 bars (On)"
         : "Fade out after 8 bars (Off)";
+      startF3Watch(true);
     });
+  }
+
+  /* ---------- Viewport-Gated Below-the-Fold Playback ---------- */
+  const ch1El = document.getElementById("the-dance");
+  const ch2El = document.getElementById("the-steps");
+  const ch3El = document.getElementById("the-beat");
+  if ("IntersectionObserver" in window) {
+    const chapterObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const vis = entry.isIntersecting;
+          if (entry.target === ch1El) {
+            f1Visible = vis;
+            if (vis) startF1Pulse();
+            else stopF1Pulse();
+          } else if (entry.target === ch2El) {
+            f2Visible = vis;
+            if (vis) startF2Cadence();
+            else stopF2Cadence();
+          } else if (entry.target === ch3El) {
+            f3Visible = vis;
+            if (vis) startF3Watch(false);
+            else stopF3Watch();
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+    [ch1El, ch2El, ch3El].forEach((el) => {
+      if (el) chapterObserver.observe(el);
+    });
+  } else {
+    f1Visible = true;
+    f2Visible = true;
+    f3Visible = true;
+    startF1Pulse();
+    startF2Cadence();
+    startF3Watch(false);
   }
 
   /* ---------- 9 Dances Category Filter ---------- */

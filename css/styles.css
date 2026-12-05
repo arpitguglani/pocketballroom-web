@@ -1036,6 +1036,32 @@ code {
   color: var(--text-muted);
 }
 
+.song-artist.with-beat {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.f1-beat-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  transition: transform 100ms ease-out, background-color 100ms ease-out, box-shadow 100ms ease-out;
+  flex-shrink: 0;
+}
+
+.f1-beat-dot.is-beat1 {
+  background: var(--gold);
+  transform: scale(1.45);
+  box-shadow: 0 0 10px rgba(232, 197, 116, 0.7);
+}
+
+.f1-beat-dot.is-tick {
+  background: var(--emerald);
+  transform: scale(1.15);
+}
+
 .match-badge {
   font-size: 0.75rem;
   font-weight: 600;
@@ -1190,6 +1216,66 @@ code {
   color: var(--text-secondary);
 }
 
+.cadence-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.cadence-beat {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: rgba(23, 20, 35, 0.85);
+  border: 1px solid var(--border-subtle);
+  transition: transform 110ms ease-out, background-color 110ms ease-out, color 110ms ease-out, border-color 110ms ease-out, box-shadow 110ms ease-out;
+}
+
+.cadence-beat.is-active {
+  background: var(--surface-elevated);
+  color: var(--text-primary);
+  border-color: var(--border-bright);
+  transform: scale(1.12);
+}
+
+.cadence-beat.is-active.is-beat1 {
+  background: var(--gold);
+  color: var(--on-gold);
+  border-color: var(--gold);
+  box-shadow: 0 0 12px rgba(232, 197, 116, 0.45);
+}
+
+.cadence-gap {
+  color: var(--border-bright);
+  margin: 0 2px;
+}
+
+.player-loop-track {
+  height: 3px;
+  width: 100%;
+  max-width: 220px;
+  margin: 12px auto 0;
+  background: rgba(40, 35, 58, 0.85);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.player-loop-fill {
+  height: 100%;
+  width: 16.6%;
+  background: var(--gold);
+  border-radius: 99px;
+  transition: width 140ms linear;
+}
+
 .player-cue-strip {
   display: flex;
   flex-direction: column;
@@ -1250,8 +1336,8 @@ code {
 }
 
 .oled-watch-dial {
-  width: 232px;
-  height: 232px;
+  width: 248px;
+  height: 248px;
   border-radius: 50%;
   background: var(--bg-oled);
   border: 2px solid var(--gold);
@@ -1260,20 +1346,65 @@ code {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 5px;
   padding: 20px;
+  cursor: pointer;
+  transition: transform 110ms ease-out, border-color 140ms ease-out, box-shadow 140ms ease-out, opacity 300ms ease-out;
+}
+
+.oled-watch-dial:hover {
+  border-color: var(--gold-glow);
+}
+
+.oled-watch-dial.pulse-beat1 {
+  border-color: var(--gold-glow);
+  transform: scale(1.03);
+  box-shadow: 0 0 84px rgba(232, 197, 116, 0.44), inset 0 0 28px rgba(232, 197, 116, 0.14);
+}
+
+.oled-watch-dial.pulse-tick {
+  border-color: rgba(232, 197, 116, 0.72);
+  box-shadow: 0 0 46px rgba(232, 197, 116, 0.22);
+}
+
+.oled-watch-dial.is-fading {
+  border-color: rgba(232, 197, 116, 0.42);
+  box-shadow: 0 0 24px rgba(232, 197, 116, 0.10);
+}
+
+.oled-watch-dial.is-dancing-free {
+  border-color: var(--emerald);
+  box-shadow: 0 0 54px rgba(82, 214, 155, 0.24);
+}
+
+.oled-beat-num {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text-primary);
+  transition: color 100ms ease-out, transform 100ms ease-out;
+}
+
+.oled-beat-num.is-beat1 {
+  color: var(--gold);
+  transform: scale(1.1);
+}
+
+.oled-watch-dial.is-dancing-free .oled-beat-num,
+.oled-watch-dial.is-dancing-free .oled-mode-title {
+  color: var(--emerald);
 }
 
 .oled-mode-title {
-  font-size: 1.08rem;
+  font-size: 1.02rem;
   color: var(--gold);
 }
 
 .oled-mode-sub {
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   color: var(--text-secondary);
-  max-width: 164px;
-  line-height: 1.35;
+  max-width: 176px;
+  line-height: 1.32;
 }
 
 .oled-rhythm-bar {
@@ -1284,11 +1415,26 @@ code {
   margin-top: 4px;
 }
 
+.oled-tap-hint {
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
 .rhythm-pip {
   width: 10px;
   height: 10px;
   border-radius: 50%;
   background: var(--border-subtle);
+  transition: transform 100ms ease-out, filter 100ms ease-out, opacity 100ms ease-out;
+}
+
+.rhythm-pip.is-current {
+  transform: scale(1.3);
+  filter: brightness(1.25);
 }
 
 .rhythm-pip.is-accent {
