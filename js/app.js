@@ -19,7 +19,7 @@
       isLikely: false,
       altDanceKey: "foxtrot",
       altLabel: "★ Foxtrot",
-      octaveLabel: "Double speed",
+      octaveLabel: "Double speed (2×)",
       watchCue: "1 · 2 · 3",
       steps: [
         {
@@ -55,7 +55,7 @@
       isLikely: false,
       altDanceKey: "chacha",
       altLabel: "★ Cha-Cha",
-      octaveLabel: "Half speed",
+      octaveLabel: "Half speed (½×)",
       watchCue: "Slow · Q · Q",
       steps: [
         {
@@ -91,7 +91,7 @@
       isLikely: false,
       altDanceKey: "rumba",
       altLabel: "★ Rumba",
-      octaveLabel: "Half speed",
+      octaveLabel: "Half speed (½×)",
       watchCue: "2 · 3 · Cha-Cha",
       steps: [
         {
@@ -127,7 +127,7 @@
       isLikely: true,
       altDanceKey: "waltz",
       altLabel: "★ Waltz",
-      octaveLabel: "Half speed",
+      octaveLabel: "Half speed (½×)",
       watchCue: "S · S · Q · Q",
       steps: [
         {
@@ -163,7 +163,7 @@
       isLikely: false,
       altDanceKey: "chacha",
       altLabel: "★ Cha-Cha",
-      octaveLabel: "Half speed",
+      octaveLabel: "Half speed (½×)",
       watchCue: "1·2·3 · 5·6·7",
       steps: [
         {
@@ -225,7 +225,7 @@
   function activeHeroBpm() {
     const d = DEMO_DANCES[currentDanceKey];
     if (!heroOctaveScaled) return d.bpm;
-    return d.octaveLabel === "Double speed" ? Math.round(d.bpm * 1.5) : Math.round(d.bpm / 2);
+    return d.octaveLabel.startsWith("Double speed") ? Math.round(d.bpm * 2) : Math.round(d.bpm / 2);
   }
 
   function renderBeatDots(totalBeats, beatNumber) {
@@ -414,13 +414,13 @@
 
   renderHeroDance();
 
-  /* ---------- Interactive Feel Chips, Octave & Studio Memory (Chapter 1) ---------- */
+  /* ---------- Interactive Dance Switch, Speed Adjust & Studio Memory (Chapter 1) ---------- */
   const FEEL_MAP = {
-    chacha: { badge: "Cha-Cha · 88%", note: "Crisp Cha-Cha-Cha rhythm" },
-    swung: { badge: "Foxtrot · 72% Likely", note: "Swung jazz groove · Travel" },
-    tango: { badge: "Tango · 84%", note: "Sharp staccato accents · Travel" },
-    latin: { badge: "Rumba · 86%", note: "Smooth Latin box · Slow–Q–Q" },
-    ballad: { badge: "NC 2-Step · 79%", note: "Slow ballad side glide" }
+    chacha: { badge: "Cha-Cha · 88%", note: "2 · 3 · Cha-Cha-Cha · In place" },
+    foxtrot: { badge: "Foxtrot · 72% Likely", note: "Slow · Slow · Quick · Quick · Travel" },
+    tango: { badge: "Tango · 84%", note: "Slow · Slow · Q · Q · Slow · Travel" },
+    rumba: { badge: "Rumba · 86%", note: "Slow · Quick · Quick · In place" },
+    nc2s: { badge: "NC 2-Step · 79%", note: "Slow · Quick · Quick · Slow ballad" }
   };
 
   let f1Feel = "chacha";
@@ -494,7 +494,7 @@
     });
   });
 
-  /* ---------- Interactive Watch Haptic Mode & Training Wheels Demo (Chapter 3) ---------- */
+  /* ---------- Interactive Watch Haptic Mode & Auto-Fade Demo (Chapter 3) ---------- */
   const WATCH_MODES = {
     steps: {
       title: "Slow · Quick · Quick",
@@ -503,12 +503,12 @@
     },
     beats: {
       title: "1 · 2 · 3 · 4",
-      sub: "Strong Beat 1 pulse + measure ticks",
+      sub: "Strong Beat 1 pulse + steady beats",
       pips: ["is-beat1", "is-accent", "is-accent", "is-accent"]
     },
     beat1: {
-      title: "Beat 1 Only",
-      sub: "Single pulse at the top of each bar",
+      title: "Beat 1",
+      sub: "Single subtle pulse on the downbeat",
       pips: ["is-beat1", "", "", ""]
     }
   };
@@ -547,8 +547,8 @@
       oledFadeToggle.classList.toggle("active", f3FadeOn);
       oledFadeToggle.setAttribute("aria-pressed", String(f3FadeOn));
       oledFadeLabel.textContent = f3FadeOn
-        ? "Training Wheels: Fades softly after 8 bars (On)"
-        : "Training Wheels: Fade after 8 bars (Off)";
+        ? "Fades softly after 8 bars (On)"
+        : "Fade out after 8 bars (Off)";
     });
   }
 
