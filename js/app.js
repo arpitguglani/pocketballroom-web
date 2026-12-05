@@ -608,8 +608,13 @@
   const formStatus = document.getElementById("waitlist-status");
 
   if (cfg.GOOGLE_PLAY_URL) {
+    const isBeta = cfg.GOOGLE_PLAY_IS_BETA !== false;
     document.querySelectorAll("[data-cta='android']").forEach((el) => {
-      el.textContent = "Get it on Google Play";
+      if (el.classList.contains("btn-sm")) {
+        el.textContent = isBeta ? "Join Beta" : "Get the App";
+      } else {
+        el.textContent = isBeta ? "Join the beta on Google Play" : "Get it on Google Play";
+      }
       if (el.tagName === "A") {
         el.href = cfg.GOOGLE_PLAY_URL;
         el.target = "_blank";
@@ -618,44 +623,66 @@
     });
   }
 
-  const androidBetaSteps = document.getElementById("android-beta-steps");
-  const betaGroupLink = document.getElementById("beta-group-link");
-  const betaPlayLink = document.getElementById("beta-play-link");
+  const directContactPanel = document.getElementById("direct-contact-panel");
+  const directContactAddress = document.getElementById("direct-contact-address");
+  const directCopyBtn = document.getElementById("direct-copy-btn");
+  const directMailtoLink = document.getElementById("direct-mailto-link");
 
   function openModal(mode) {
     if (!modal) return;
-    const hasTwoStepBeta = Boolean(cfg.ANDROID_TESTER_GROUP_URL && cfg.ANDROID_PLAY_OPTIN_URL);
+    const hasEndpoint = Boolean(cfg.WAITLIST_ENDPOINT);
+    const targetEmail = cfg.CONTACT_EMAIL || "hello@pocketballroom.com";
+
     if (mode === "ios") {
       modalTitle.textContent = "Join the iOS & Apple Watch Waitlist";
-      modalSub.textContent = "We’re exploring iPhone and Apple Watch next—leave your email to help us prioritize it.";
+      modalSub.textContent = hasEndpoint
+        ? "We’re exploring iPhone and Apple Watch next—leave your email to help us prioritize it."
+        : "We’re exploring iPhone and Apple Watch next—reach out to let us know you’re interested.";
       platformSelect.value = "iOS & Apple Watch Waitlist";
-      if (androidBetaSteps) androidBetaSteps.hidden = true;
-      if (waitlistForm) waitlistForm.hidden = false;
     } else if (mode === "studio") {
       modalTitle.textContent = "Bring Pocket Ballroom to Your Studio";
       modalSub.textContent = "Share a dim-floor-friendly Friday social companion with your students.";
       platformSelect.value = "Studio Instructor / Host";
-      if (androidBetaSteps) androidBetaSteps.hidden = true;
-      if (waitlistForm) waitlistForm.hidden = false;
-    } else if (hasTwoStepBeta) {
-      modalTitle.textContent = "Install the Android & Wear OS Beta";
-      modalSub.textContent = "Join in 60 seconds—no manual approval needed. The beta shares anonymous usage data (no audio, no location) to improve detection, and you can turn it off or delete it anytime in Settings.";
-      if (betaGroupLink) betaGroupLink.href = cfg.ANDROID_TESTER_GROUP_URL;
-      if (betaPlayLink) betaPlayLink.href = cfg.ANDROID_PLAY_OPTIN_URL;
-      if (androidBetaSteps) androidBetaSteps.hidden = false;
-      if (waitlistForm) waitlistForm.hidden = true;
     } else {
       modalTitle.textContent = "Join Android & Wear OS Open Beta";
       modalSub.textContent = "Get our Google Play open beta link as soon as it's approved. The beta shares anonymous usage data (no audio, no location) to improve detection—you can turn it off or delete it anytime in Settings.";
       platformSelect.value = "Android + Wear OS Beta";
-      if (androidBetaSteps) androidBetaSteps.hidden = true;
-      if (waitlistForm) waitlistForm.hidden = false;
     }
+
+    if (hasEndpoint) {
+      if (waitlistForm) waitlistForm.hidden = false;
+      if (directContactPanel) directContactPanel.hidden = true;
+    } else {
+      if (waitlistForm) waitlistForm.hidden = true;
+      if (directContactPanel) directContactPanel.hidden = false;
+      if (directContactAddress) directContactAddress.textContent = targetEmail;
+      if (directCopyBtn) directCopyBtn.textContent = `Copy ${targetEmail}`;
+      if (directMailtoLink) {
+        const subject = encodeURIComponent(`[Pocket Ballroom] ${platformSelect.value}`);
+        const body = encodeURIComponent(
+          `Hi Pocket Ballroom team,\n\nPlease add me to: ${platformSelect.value}\n`
+        );
+        directMailtoLink.href = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
+      }
+    }
+
     if (formStatus) {
       formStatus.className = "form-status";
       formStatus.textContent = "";
     }
     modal.showModal();
+  }
+
+  if (directCopyBtn) {
+    directCopyBtn.addEventListener("click", async () => {
+      const targetEmail = cfg.CONTACT_EMAIL || "hello@pocketballroom.com";
+      try {
+        await navigator.clipboard.writeText(targetEmail);
+        directCopyBtn.textContent = "Copied!";
+      } catch (_) {
+        directCopyBtn.textContent = targetEmail;
+      }
+    });
   }
 
   document.querySelectorAll("[data-open-modal]").forEach((trigger) => {
@@ -725,7 +752,7 @@
       const mailtoHref = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
       formStatus.className = "form-status info";
       formStatus.innerHTML =
-        `Direct signup isn’t connected yet—email <strong>${targetEmail}</strong> to join: ` +
+        `Couldn’t send right now—email <strong>${targetEmail}</strong> to join: ` +
         `<span style="display:inline-flex;gap:8px;margin-top:8px;flex-wrap:wrap;align-items:center;">` +
         `<button type="button" id="copy-contact-email" style="padding:4px 10px;border-radius:999px;border:1px solid currentColor;font-size:0.8rem;font-weight:600;cursor:pointer;">Copy email</button>` +
         `<a href="${mailtoHref}" style="text-decoration:underline;font-size:0.82rem;">Open email draft</a>` +

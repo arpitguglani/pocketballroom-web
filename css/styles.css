@@ -1980,20 +1980,20 @@ dialog.modal-dialog::backdrop {
   }
 }
 
-/* ---------- 2-Step Self-Serve Android Beta Panel ---------- */
-.beta-steps-panel:not([hidden]) {
+/* ---------- Direct Contact Panel (when WAITLIST_ENDPOINT is empty) ---------- */
+.direct-contact-panel:not([hidden]) {
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
-.beta-step-link {
-  justify-content: space-between;
-}
-
-.beta-steps-note {
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  margin-top: 4px;
-  line-height: 1.5;
+.direct-contact-email {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-bright);
+  color: var(--text-primary);
+  font-size: 0.925rem;
+  text-align: center;
+  user-select: all;
 }
