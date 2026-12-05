@@ -704,9 +704,25 @@
       const body = encodeURIComponent(
         `Hi Pocket Ballroom team,\n\nPlease add me to: ${platform}\nEmail: ${email}${studio ? `\nStudio / City: ${studio}` : ""}\n`
       );
-      window.location.href = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
+      const mailtoHref = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
       formStatus.className = "form-status info";
-      formStatus.textContent = `Opened your email app to ${targetEmail}. You can also write us directly anytime.`;
+      formStatus.innerHTML =
+        `Direct signup isn’t connected yet—email <strong>${targetEmail}</strong> to join: ` +
+        `<span style="display:inline-flex;gap:8px;margin-top:8px;flex-wrap:wrap;align-items:center;">` +
+        `<button type="button" id="copy-contact-email" style="padding:4px 10px;border-radius:999px;border:1px solid currentColor;font-size:0.8rem;font-weight:600;cursor:pointer;">Copy email</button>` +
+        `<a href="${mailtoHref}" style="text-decoration:underline;font-size:0.82rem;">Open email draft</a>` +
+        `</span>`;
+      const copyBtn = document.getElementById("copy-contact-email");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(targetEmail);
+            copyBtn.textContent = "Copied!";
+          } catch (_) {
+            copyBtn.textContent = targetEmail;
+          }
+        });
+      }
     });
   }
 })();
