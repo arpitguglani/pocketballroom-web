@@ -1979,3 +1979,21 @@ dialog.modal-dialog::backdrop {
     padding: 0 18px 16px 42px;
   }
 }
+
+/* ---------- 2-Step Self-Serve Android Beta Panel ---------- */
+.beta-steps-panel:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.beta-step-link {
+  justify-content: space-between;
+}
+
+.beta-steps-note {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+  line-height: 1.5;
+}

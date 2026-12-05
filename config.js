@@ -1,15 +1,17 @@
 /**
  * Pocket Ballroom — Site Launch Configuration
  *
- * Flip GOOGLE_PLAY_URL from "" to your live Google Play Store URL once published
- * to automatically switch all primary CTAs from "Join Android Beta" to "Get it on Google Play".
- *
- * Optionally paste a free Formspree endpoint (e.g. "https://formspree.io/f/xxxxxxxx")
- * into WAITLIST_ENDPOINT to collect Android Beta & iOS Waitlist signups directly on-page.
- * When empty, the form gracefully opens a pre-filled email to hello@pocketballroom.com.
+ * 1) Closed Beta (2-step self-serve): paste your Google Group URL and Play Console
+ *    closed-testing opt-in URL below to turn "Join Android Beta" into a 2-step instant install.
+ * 2) Public Launch: flip GOOGLE_PLAY_URL to your live Play Store URL to switch all
+ *    Android buttons directly to "Get it on Google Play".
+ * 3) iOS Waitlist & Studio Form: paste a Formspree endpoint (or Cloudflare Worker /waitlist URL)
+ *    into WAITLIST_ENDPOINT. When empty, the form shows hello@pocketballroom.com with a Copy button.
  */
 window.POCKET_BALLROOM_CONFIG = {
   GOOGLE_PLAY_URL: "",
+  ANDROID_TESTER_GROUP_URL: "",
+  ANDROID_PLAY_OPTIN_URL: "",
   WAITLIST_ENDPOINT: "",
   CONTACT_EMAIL: "hello@pocketballroom.com",
   PRIVACY_EMAIL: "privacy@pocketballroom.com",

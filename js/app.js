@@ -618,20 +618,38 @@
     });
   }
 
+  const androidBetaSteps = document.getElementById("android-beta-steps");
+  const betaGroupLink = document.getElementById("beta-group-link");
+  const betaPlayLink = document.getElementById("beta-play-link");
+
   function openModal(mode) {
     if (!modal) return;
+    const hasTwoStepBeta = Boolean(cfg.ANDROID_TESTER_GROUP_URL && cfg.ANDROID_PLAY_OPTIN_URL);
     if (mode === "ios") {
       modalTitle.textContent = "Join the iOS & Apple Watch Waitlist";
-      modalSub.textContent = "Be the first to know when Pocket Ballroom arrives on the App Store.";
+      modalSub.textContent = "We’re exploring iPhone and Apple Watch next—leave your email to help us prioritize it.";
       platformSelect.value = "iOS & Apple Watch Waitlist";
+      if (androidBetaSteps) androidBetaSteps.hidden = true;
+      if (waitlistForm) waitlistForm.hidden = false;
     } else if (mode === "studio") {
-      modalTitle.textContent = "Partner with Pocket Ballroom";
-      modalSub.textContent = "Bring a dim-floor-friendly Friday social companion to your newcomers.";
+      modalTitle.textContent = "Bring Pocket Ballroom to Your Studio";
+      modalSub.textContent = "Share a dim-floor-friendly Friday social companion with your students.";
       platformSelect.value = "Studio Instructor / Host";
+      if (androidBetaSteps) androidBetaSteps.hidden = true;
+      if (waitlistForm) waitlistForm.hidden = false;
+    } else if (hasTwoStepBeta) {
+      modalTitle.textContent = "Install the Android & Wear OS Beta";
+      modalSub.textContent = "Join in 60 seconds—no manual approval needed. The watch app appears in Play on your watch automatically.";
+      if (betaGroupLink) betaGroupLink.href = cfg.ANDROID_TESTER_GROUP_URL;
+      if (betaPlayLink) betaPlayLink.href = cfg.ANDROID_PLAY_OPTIN_URL;
+      if (androidBetaSteps) androidBetaSteps.hidden = false;
+      if (waitlistForm) waitlistForm.hidden = true;
     } else {
       modalTitle.textContent = "Join Android & Wear OS Early Access";
       modalSub.textContent = "Get invited to our Google Play closed beta before Friday's social.";
       platformSelect.value = "Android + Wear OS Beta";
+      if (androidBetaSteps) androidBetaSteps.hidden = true;
+      if (waitlistForm) waitlistForm.hidden = false;
     }
     if (formStatus) {
       formStatus.className = "form-status";
