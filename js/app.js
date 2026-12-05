@@ -639,14 +639,14 @@
       if (waitlistForm) waitlistForm.hidden = false;
     } else if (hasTwoStepBeta) {
       modalTitle.textContent = "Install the Android & Wear OS Beta";
-      modalSub.textContent = "Join in 60 seconds—no manual approval needed. The watch app appears in Play on your watch automatically.";
+      modalSub.textContent = "Join in 60 seconds—no manual approval needed. The beta shares anonymous usage data (no audio, no location) to improve detection, and you can turn it off or delete it anytime in Settings.";
       if (betaGroupLink) betaGroupLink.href = cfg.ANDROID_TESTER_GROUP_URL;
       if (betaPlayLink) betaPlayLink.href = cfg.ANDROID_PLAY_OPTIN_URL;
       if (androidBetaSteps) androidBetaSteps.hidden = false;
       if (waitlistForm) waitlistForm.hidden = true;
     } else {
-      modalTitle.textContent = "Join Android & Wear OS Early Access";
-      modalSub.textContent = "Get invited to our Google Play closed beta before Friday's social.";
+      modalTitle.textContent = "Join Android & Wear OS Open Beta";
+      modalSub.textContent = "Get our Google Play open beta link as soon as it's approved. The beta shares anonymous usage data (no audio, no location) to improve detection—you can turn it off or delete it anytime in Settings.";
       platformSelect.value = "Android + Wear OS Beta";
       if (androidBetaSteps) androidBetaSteps.hidden = true;
       if (waitlistForm) waitlistForm.hidden = false;
