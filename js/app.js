@@ -856,7 +856,7 @@
       platformSelect.value = "Studio Instructor / Host";
     } else {
       modalTitle.textContent = "Join Android & Wear OS Open Beta";
-      modalSub.textContent = "Get our Google Play open beta link as soon as it's approved. The beta shares anonymous usage data (no audio, no location) to improve detection—you can turn it off or delete it anytime in Settings.";
+      modalSub.textContent = "Leave your email and we’ll send you the Google Play open beta link as soon as it’s live.";
       platformSelect.value = "Android + Wear OS Open Beta";
     }
 
