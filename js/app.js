@@ -840,7 +840,8 @@
 
   function openModal(mode) {
     if (!modal) return;
-    const hasEndpoint = Boolean(cfg.WAITLIST_ENDPOINT);
+    const hasGoogleForm = Boolean(cfg.GOOGLE_FORM && cfg.GOOGLE_FORM.actionUrl && cfg.GOOGLE_FORM.entries);
+    const hasEndpoint = hasGoogleForm || Boolean(cfg.WAITLIST_ENDPOINT);
     const targetEmail = cfg.CONTACT_EMAIL || "hello@pocketballroom.com";
 
     if (mode === "ios") {
@@ -940,6 +941,47 @@
       const honeyEl = document.getElementById("waitlist-honey");
       const honey = honeyEl ? honeyEl.value.trim() : "";
       if (!email) return;
+      if (honey) {
+        formStatus.className = "form-status success";
+        formStatus.textContent = "You’re on the list!";
+        waitlistForm.reset();
+        return;
+      }
+
+      const gf = cfg.GOOGLE_FORM;
+      if (gf && gf.actionUrl && gf.entries) {
+        const originalLabel = submitBtn ? submitBtn.textContent : "Join Waitlist";
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = "Sending…";
+        }
+        try {
+          const payload = new URLSearchParams();
+          if (gf.entries.email) payload.append(gf.entries.email, email);
+          if (gf.entries.platform) payload.append(gf.entries.platform, platform);
+          if (gf.entries.notes && notes) payload.append(gf.entries.notes, notes);
+
+          await fetch(gf.actionUrl, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+            body: payload.toString()
+          });
+
+          formStatus.className = "form-status success";
+          formStatus.textContent = `You’re on the list! We’ll reach out at ${email} as soon as it’s ready.`;
+          waitlistForm.reset();
+          if (platformSelect) platformSelect.value = platform;
+          return;
+        } catch (_) {
+          // Fall through to direct Google Form / email fallback
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalLabel;
+          }
+        }
+      }
 
       if (cfg.WAITLIST_ENDPOINT) {
         const originalLabel = submitBtn ? submitBtn.textContent : "Join Waitlist";
@@ -993,10 +1035,14 @@
         `Hi Pocket Ballroom team,\n\nPlease add me to: ${platform}\nEmail: ${email}${notes ? `\nHow I plan to use it: ${notes}` : ""}\n`
       );
       const mailtoHref = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
+      const formBtn = gf && gf.viewUrl
+        ? `<a href="${gf.viewUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-size:0.82rem;font-weight:600;">Open Google Form →</a>`
+        : "";
       formStatus.className = "form-status info";
       formStatus.innerHTML =
-        `Couldn’t send right now—email <strong>${targetEmail}</strong> to join: ` +
-        `<span style="display:inline-flex;gap:8px;margin-top:8px;flex-wrap:wrap;align-items:center;">` +
+        `Couldn’t send directly—submit via form or email <strong>${targetEmail}</strong>: ` +
+        `<span style="display:inline-flex;gap:10px;margin-top:8px;flex-wrap:wrap;align-items:center;">` +
+        `${formBtn}` +
         `<button type="button" id="copy-contact-email" style="padding:4px 10px;border-radius:999px;border:1px solid currentColor;font-size:0.8rem;font-weight:600;cursor:pointer;">Copy email</button>` +
         `<a href="${mailtoHref}" style="text-decoration:underline;font-size:0.82rem;">Open email draft</a>` +
         `</span>`;
