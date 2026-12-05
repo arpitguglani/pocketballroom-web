@@ -6,13 +6,14 @@
  *    once approved to link all Android CTAs directly to Google Play.
  *    Keep GOOGLE_PLAY_IS_BETA: true during Open Beta ("Join the beta on Google Play" / "Join Beta");
  *    set to false at public launch ("Get it on Google Play" / "Get the App").
- * 2) iOS Waitlist & Studio Form: paste a Formspree endpoint (or Worker /waitlist URL) into
- *    WAITLIST_ENDPOINT. When empty, the modal hides the form and shows direct contact with a Copy button.
+ * 2) Waitlist & Studio Form: wired to FormSubmit AJAX (forwards submissions straight to
+ *    hello@pocketballroom.com after one-time email confirmation). You can also swap in a
+ *    FormSubmit alias, Formspree URL, or Worker /waitlist endpoint anytime.
  */
 window.POCKET_BALLROOM_CONFIG = {
   GOOGLE_PLAY_URL: "",
   GOOGLE_PLAY_IS_BETA: true,
-  WAITLIST_ENDPOINT: "",
+  WAITLIST_ENDPOINT: "https://formsubmit.co/ajax/hello@pocketballroom.com",
   CONTACT_EMAIL: "hello@pocketballroom.com",
   PRIVACY_EMAIL: "privacy@pocketballroom.com"
 };

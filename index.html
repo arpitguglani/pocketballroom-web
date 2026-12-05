@@ -589,10 +589,12 @@
     </div>
 
     <form id="waitlist-form">
+      <input type="text" name="_honey" id="waitlist-honey" tabindex="-1" autocomplete="off" style="display:none">
+
       <div class="form-group">
         <label class="form-label" for="waitlist-platform">I’m interested in</label>
         <select class="form-select" id="waitlist-platform" name="platform">
-          <option value="Android + Wear OS Beta">Android + Wear OS Beta</option>
+          <option value="Android + Wear OS Open Beta">Android + Wear OS Open Beta</option>
           <option value="iOS & Apple Watch Waitlist">iOS &amp; Apple Watch Waitlist</option>
           <option value="Studio Instructor / Host">Studio Instructor / Host</option>
         </select>
@@ -604,11 +606,11 @@
       </div>
 
       <div class="form-group">
-        <label class="form-label" for="waitlist-studio">Studio or city (optional)</label>
-        <input class="form-input" id="waitlist-studio" name="studio" type="text" placeholder="e.g., Friday Social · Seattle">
+        <label class="form-label" for="waitlist-notes">How do you plan to use Pocket Ballroom, or what are you most excited about?</label>
+        <textarea class="form-textarea" id="waitlist-notes" name="notes" rows="3" placeholder="e.g., Friday studio socials, knowing which dance is playing, Apple Watch beat coach…"></textarea>
       </div>
 
-      <button type="submit" class="btn btn-gold btn-full">Request Invite</button>
+      <button type="submit" class="btn btn-gold btn-full" id="waitlist-submit-btn">Join Waitlist</button>
       <div class="form-status" id="waitlist-status" role="status" aria-live="polite"></div>
     </form>
   </dialog>

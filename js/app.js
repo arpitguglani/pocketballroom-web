@@ -856,7 +856,7 @@
     } else {
       modalTitle.textContent = "Join Android & Wear OS Open Beta";
       modalSub.textContent = "Get our Google Play open beta link as soon as it's approved. The beta shares anonymous usage data (no audio, no location) to improve detection—you can turn it off or delete it anytime in Settings.";
-      platformSelect.value = "Android + Wear OS Beta";
+      platformSelect.value = "Android + Wear OS Open Beta";
     }
 
     if (hasEndpoint) {
@@ -928,36 +928,69 @@
     }
   }
 
+  const submitBtn = document.getElementById("waitlist-submit-btn");
+
   if (waitlistForm) {
     waitlistForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const email = document.getElementById("waitlist-email").value.trim();
       const platform = platformSelect.value;
-      const studio = document.getElementById("waitlist-studio").value.trim();
+      const notesEl = document.getElementById("waitlist-notes");
+      const notes = notesEl ? notesEl.value.trim() : "";
+      const honeyEl = document.getElementById("waitlist-honey");
+      const honey = honeyEl ? honeyEl.value.trim() : "";
       if (!email) return;
 
       if (cfg.WAITLIST_ENDPOINT) {
+        const originalLabel = submitBtn ? submitBtn.textContent : "Join Waitlist";
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = "Sending…";
+        }
         try {
           const res = await fetch(cfg.WAITLIST_ENDPOINT, {
             method: "POST",
             headers: { "Content-Type": "application/json", Accept: "application/json" },
-            body: JSON.stringify({ email, platform, studio })
+            body: JSON.stringify({
+              email,
+              interest: platform,
+              how_they_plan_to_use: notes || "(not specified)",
+              _subject: `[Pocket Ballroom] ${platform}`,
+              _replyto: email,
+              _template: "table",
+              _captcha: "false",
+              _honey: honey
+            })
           });
-          if (res.ok) {
+          let ok = res.ok;
+          if (ok) {
+            try {
+              const data = await res.json();
+              if (data && (data.success === false || data.success === "false")) ok = false;
+            } catch (_) {
+              // Non-JSON 2xx response is still fine
+            }
+          }
+          if (ok) {
             formStatus.className = "form-status success";
-            formStatus.textContent = "You're on the list! Watch your inbox before Friday's social.";
+            formStatus.textContent = "You’re on the list! Thanks for sharing how you plan to dance with Pocket Ballroom.";
             waitlistForm.reset();
             return;
           }
         } catch (_) {
-          // Fall through to mailto fallback
+          // Fall through to direct contact fallback
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalLabel;
+          }
         }
       }
 
       const targetEmail = cfg.CONTACT_EMAIL || "hello@pocketballroom.com";
       const subject = encodeURIComponent(`[Pocket Ballroom] ${platform}`);
       const body = encodeURIComponent(
-        `Hi Pocket Ballroom team,\n\nPlease add me to: ${platform}\nEmail: ${email}${studio ? `\nStudio / City: ${studio}` : ""}\n`
+        `Hi Pocket Ballroom team,\n\nPlease add me to: ${platform}\nEmail: ${email}${notes ? `\nHow I plan to use it: ${notes}` : ""}\n`
       );
       const mailtoHref = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
       formStatus.className = "form-status info";
