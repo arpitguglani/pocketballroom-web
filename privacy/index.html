@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Privacy Policy — Pocket Ballroom</title>
-  <meta name="description" content="Pocket Ballroom Privacy Policy. How Pocket Ballroom handles live microphone processing, optional online song lookup, and app usage diagnostics.">
+  <meta name="description" content="Pocket Ballroom Privacy Policy. How Pocket Ballroom handles live microphone processing, online song lookup, and anonymous usage diagnostics.">
   <link rel="canonical" href="https://pocketballroom.com/privacy/">
   <meta name="theme-color" content="#08070C">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
@@ -40,13 +40,13 @@
       <div class="container">
         <p class="eyebrow">Privacy Policy</p>
         <h1>Your dance floor stays private.</h1>
-        <p>Effective &amp; Last Updated: December 5, 2026 · Applies to Pocket Ballroom (<code>com.pocketballroom.app</code>) for Android, Wear OS, and pocketballroom.com, operated by JadooAI LLC.</p>
+        <p>Effective &amp; Last Updated: December 6, 2026 · Applies to Pocket Ballroom (<code>com.pocketballroom.app</code>) for Android, Wear OS, and pocketballroom.com, operated by JadooAI LLC.</p>
       </div>
     </section>
 
     <article class="container prose">
       <div class="summary-box">
-        <strong>The Short Version:</strong> Pocket Ballroom is built <strong>on-device first</strong>. When you tap <em>Listen</em>, live room audio is analyzed in temporary memory—<strong>raw room audio is never recorded, saved, or uploaded</strong>. We do not sell your personal data. We collect only the limited technical data needed to provide optional online song lookup, protect our services from abuse, and understand feature usage and reliability so we can improve the app.
+        <strong>The Short Version:</strong> Pocket Ballroom is built <strong>on-device first</strong>. When you tap <em>Listen</em>, live room audio is analyzed in temporary memory—<strong>raw room audio is never recorded, saved, or uploaded</strong>. We do not sell your personal data. We collect only the limited technical data needed to provide online song lookup, protect our services from abuse, and understand feature usage and reliability so we can improve the app.
       </div>
 
       <h2>1. Microphone Access &amp; Live Audio Processing</h2>
@@ -60,19 +60,19 @@
         <li><strong>Optional lesson clips:</strong> If you choose to film or attach a personal move clip, Pocket Ballroom hands off to your device’s system camera or gallery picker and stores attached clips privately inside app storage on your device.</li>
       </ul>
 
-      <h2>2. Optional Online Song Lookup (Apple ShazamKit)</h2>
+      <h2>2. Online Song Lookup (Apple ShazamKit)</h2>
       <p>
-        When <strong>Online song lookup</strong> is enabled and your device has internet connectivity, Pocket Ballroom uses the <strong>Apple ShazamKit SDK</strong> to identify song titles, artists, and music metadata.
+        When you tap <strong>Listen</strong> while connected to the internet, Pocket Ballroom uses the <strong>Apple ShazamKit SDK</strong> to identify song titles, artists, and music metadata.
       </p>
       <ul>
         <li><strong>One-way acoustic signatures:</strong> ShazamKit’s on-device library converts a short audio snippet into a compact, non-invertible mathematical signature on your device. Raw audio or speech cannot be reconstructed from this signature.</li>
         <li><strong>Data sent to Apple:</strong> Only this acoustic signature and standard HTTPS request metadata are sent to <strong>Apple Inc.’s ShazamKit service</strong> under the <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple Privacy Policy</a>.</li>
-        <li><strong>Easy opt-out:</strong> You can disable online song recognition anytime in <strong>Settings → Online song lookup</strong>. When disabled or offline, no signatures are sent and dance/tempo detection continues on-device.</li>
+        <li><strong>Offline resilience:</strong> When your device is offline (such as in airplane mode or a studio without signal), no signatures are sent and dance/tempo detection continues on-device.</li>
       </ul>
 
       <h2>3. Service Security &amp; Anti-Abuse (Google Play Integrity)</h2>
       <p>
-        To issue short-lived credentials for optional online features and prevent automated abuse, Pocket Ballroom communicates with our Cloudflare-hosted backend service using:
+        To issue short-lived credentials for online song lookup and prevent automated abuse, Pocket Ballroom communicates with our Cloudflare-hosted backend service using:
       </p>
       <ul>
         <li><strong>Ephemeral verification metadata:</strong> A <strong>Google Play Integrity API</strong> attestation token (governed by the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>), a random app-generated <code>installId</code> UUID, package identifier, app version, request nonce, and transient IP address for short-term rate limiting.</li>
@@ -81,24 +81,24 @@
 
       <h2 id="usage-analytics">4. Usage Analytics &amp; Crash Diagnostics</h2>
       <p>
-        To measure real-room dance detection accuracy, see which features dancers use, and fix crashes, Pocket Ballroom includes a built-in anonymous usage setting (<strong>Settings → Share anonymous usage to improve detection</strong>, also shown during initial setup). When enabled, the app sends strictly schema-validated events to our dedicated Cloudflare-hosted analytics service:
+        To measure real-room dance detection accuracy, see which features dancers use, and fix crashes without third-party tracking or advertising SDKs, Pocket Ballroom sends strictly schema-validated anonymous usage and crash events to our dedicated Cloudflare-hosted analytics service:
       </p>
       <ul>
         <li><strong>What is collected:</strong> App launch metadata (app version, Android version, device model, watch paired status), live detection outcomes (<code>locked</code>, <code>unsure</code>, <code>not_ballroom</code>, <code>no_beat</code>, or <code>cancelled</code>, predicted dance, confidence, source, BPM, lock time, an opaque catalog song hash when matched, and manual dance or tempo switches), Beat Coach and Watch session summaries (duration, haptic mode, fade-out state, Tap 1 count), high-level feature counters (e.g., My Moves, Practice Mode, Guess First, Feedback), online lookup error codes, and minimal crash summaries (<strong>exception class name and top code frame only—never exception messages or user-entered text</strong>).</li>
         <li><strong>Privacy guardrails:</strong> No audio, no location, no user-typed text, no email or account identity. All timestamps are rounded to the UTC hour before transmission and linked only to a random app-generated <code>installId</code> UUID.</li>
         <li><strong>Retention limit:</strong> Stored usage events are currently retained for up to <strong>180 days</strong> and automatically purged by a daily scheduled job.</li>
-        <li><strong>Opt out or delete anytime:</strong> Turn sharing off anytime in <strong>Settings → Share anonymous usage to improve detection</strong>. To erase all previously stored usage events for your device immediately, tap <strong>Settings → Delete my usage data</strong>, which deletes all server rows for your device’s anonymous ID and generates a fresh random ID.</li>
+        <li><strong>Delete anytime:</strong> To erase all stored anonymous usage and crash events for your device immediately, open <strong>Settings → Legal, privacy &amp; open-source notices → Delete my usage data</strong>, which deletes all server rows for your device’s anonymous ID and generates a fresh random ID.</li>
       </ul>
 
       <h2 id="delete-data">5. Permissions, Local Data &amp; Deletion</h2>
       <p>
-        Pocket Ballroom requests only the device permissions needed for the features you use (such as microphone access for listening, vibration for haptic beats, notifications for active Beat Coach sessions on Wear OS, and internet access for optional online features and diagnostics).
+        Pocket Ballroom requests only the device permissions needed for the features you use (such as microphone access for listening, vibration for haptic beats, notifications for active Beat Coach sessions on Wear OS, and internet access for online song lookup and anonymous diagnostics).
       </p>
       <p>
         Your personal dance repertoire—including moves marked <em>✓ Know</em>, pinned <em>★ Tonight</em> steps, custom notes, bookmarked songs, Dance Journal history, timing preferences, and attached lesson clips—is stored locally on your device and synced between your paired phone and Wear OS watch.
       </p>
       <ul>
-        <li><strong>Delete usage analytics data:</strong> Open Pocket Ballroom → <strong>Settings → Delete my usage data</strong> to immediately delete all anonymous usage and crash records stored on our server for your device and reset your random <code>installId</code>.</li>
+        <li><strong>Delete usage analytics data:</strong> Open Pocket Ballroom → <strong>Settings → Legal, privacy &amp; open-source notices → Delete my usage data</strong> to immediately delete all anonymous usage and crash records stored on our server for your device and reset your random <code>installId</code>.</li>
         <li><strong>Delete local app data:</strong> Delete individual items inside the app, clear all local data via Android <strong>Settings → Apps → Pocket Ballroom → Storage → Clear storage</strong>, or uninstall the app. For website waitlist deletion requests, contact <a href="mailto:privacy@pocketballroom.com">privacy@pocketballroom.com</a>.</li>
       </ul>
 
