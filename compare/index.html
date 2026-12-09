@@ -14,8 +14,16 @@
   <meta property="og:description" content="The only offline-first ballroom dance companion with live dance ID, your personal moves, silent lesson clips, and Wear OS Beat 1 haptics.">
   <meta property="og:url" content="https://pocketballroom.com/compare/">
   <meta property="og:image" content="https://pocketballroom.com/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Compare Ballroom Dance Apps — Pocket Ballroom">
+  <meta name="twitter:description" content="How Pocket Ballroom compares to music4dance, Dance ID, Dancebeat, and What’s My Dance? for live Friday socials.">
+  <meta name="twitter:image" content="https://pocketballroom.com/assets/og-card.png">
 
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -25,17 +33,55 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Pocket Ballroom vs music4dance, Dance ID, Dancebeat & What's My Dance?",
-    "description": "How Pocket Ballroom compares to ballroom dance identification apps and song catalogs for live Friday socials.",
-    "datePublished": "2026-12-07",
-    "dateModified": "2026-12-07",
-    "url": "https://pocketballroom.com/compare/",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Pocket Ballroom",
-      "url": "https://pocketballroom.com/"
-    }
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://pocketballroom.com/compare/#article",
+        "headline": "Pocket Ballroom vs music4dance, Dance ID, Dancebeat & What's My Dance?",
+        "description": "How Pocket Ballroom compares to ballroom dance identification apps and song catalogs for live Friday socials.",
+        "image": "https://pocketballroom.com/assets/og-card.png",
+        "datePublished": "2026-12-07",
+        "dateModified": "2026-12-09",
+        "mainEntityOfPage": "https://pocketballroom.com/compare/",
+        "url": "https://pocketballroom.com/compare/",
+        "about": {
+          "@id": "https://pocketballroom.com/#app"
+        },
+        "author": {
+          "@type": "Organization",
+          "@id": "https://jadooai.com/#org",
+          "name": "JadooAI LLC",
+          "url": "https://jadooai.com/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://jadooai.com/#org",
+          "name": "JadooAI LLC",
+          "url": "https://jadooai.com/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://jadooai.com/assets/jadooai-logo.png"
+          }
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://pocketballroom.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Compare Ballroom Dance Apps",
+            "item": "https://pocketballroom.com/compare/"
+          }
+        ]
+      }
+    ]
   }
   </script>
 </head>
@@ -108,7 +154,7 @@
           <tbody>
             <tr>
               <th>Live room dance detection</th>
-              <td class="col-pb"><span class="chk-yes">✓</span> On-device AI + ShazamKit</td>
+              <td class="col-pb"><span class="chk-yes">✓</span> On-device AI + online song ID</td>
               <td><span class="chk-no">—</span> Manual web search only</td>
               <td><span class="chk-yes">✓</span> Basic online mic ID</td>
               <td><span class="chk-no">—</span> Pre-recorded quizzes only</td>
@@ -164,7 +210,7 @@
             </tr>
             <tr>
               <th>Zero ads · Zero login · Private</th>
-              <td class="col-pb"><span class="chk-yes">✓</span> No ads · No account · On-device</td>
+              <td class="col-pb"><span class="chk-yes">✓</span> No ads · No account · Never records audio</td>
               <td><span class="chk-yes">✓</span> Web catalog</td>
               <td><span class="chk-no">✕</span> Contains ads</td>
               <td><span class="chk-partial">IAP</span> Paid upgrades</td>
