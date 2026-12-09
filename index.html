@@ -38,17 +38,61 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Pocket Ballroom",
-    "operatingSystem": "Android, Wear OS",
-    "applicationCategory": "MusicApplication",
-    "description": "The quiet ballroom companion for Friday socials. Identify the dance in five seconds, glance at the moves you know, and feel Beat 1 silently on your wrist.",
-    "url": "https://pocketballroom.com",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    }
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://jadooai.com/#org",
+        "name": "JadooAI LLC",
+        "alternateName": "JadooAI",
+        "url": "https://jadooai.com/",
+        "logo": "https://jadooai.com/assets/jadooai-logo.png",
+        "email": "contact@jadooai.com"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://pocketballroom.com/#website",
+        "name": "Pocket Ballroom",
+        "url": "https://pocketballroom.com/",
+        "publisher": {
+          "@id": "https://jadooai.com/#org"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://pocketballroom.com/#app",
+        "name": "Pocket Ballroom",
+        "alternateName": "Pocket Ballroom — Dance & Beat Coach",
+        "operatingSystem": "Android, Wear OS",
+        "applicationCategory": "MusicApplication",
+        "applicationSubCategory": "Ballroom & Social Dance Companion",
+        "description": "Offline-first social ballroom dance companion for Android and Wear OS. Identifies Waltz, Foxtrot, Tango, Rumba, Cha-Cha, East Coast Swing, Salsa, Bachata, and Nightclub Two-Step in seconds, shows your personal Leader or Follower moves and muted lesson clips, and pulses Beat 1 silently on your smartwatch.",
+        "url": "https://pocketballroom.com/",
+        "image": "https://pocketballroom.com/assets/og-card.png",
+        "screenshot": "https://pocketballroom.com/assets/og-card.png",
+        "softwareHelp": "https://pocketballroom.com/support/",
+        "author": {
+          "@id": "https://jadooai.com/#org"
+        },
+        "publisher": {
+          "@id": "https://jadooai.com/#org"
+        },
+        "featureList": [
+          "Live ballroom dance identification in seconds using on-device rhythm AI and online song lookup",
+          "Built-in 15,000+ ballroom and social dance song catalog that works offline",
+          "Covers 9 social dances: Waltz, Foxtrot, Tango, Rumba, Cha-Cha, East Coast Swing, Salsa, Bachata, and Nightclub Two-Step",
+          "Personal Leader and Follower move checklist with Tonight pin and muted 0.5x/0.75x/1x filmed lesson clips",
+          "Wear OS smartwatch Haptic Beat Coach with silent Beat 1 wrist pulse and wrist-mic Listen",
+          "Guess First ear training on live music, weekday Practice Mode, and Studio Memory bookmarks",
+          "Zero ads, no account required, and live audio is never recorded or saved"
+        ],
+        "keywords": "ballroom dance identifier, what ballroom dance is this song, Wear OS beat coach, haptic metronome smartwatch, social ballroom steps app, Waltz Foxtrot Tango Rumba Cha-Cha Salsa Bachata Swing Nightclub Two-Step",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    ]
   }
   </script>
 
@@ -74,6 +118,7 @@
           <li><a href="#the-steps">The Steps</a></li>
           <li><a href="#the-beat">The Beat</a></li>
           <li><a href="#dances">9 Dances</a></li>
+          <li><a href="/compare/">Compare</a></li>
           <li><a href="/support/">Support</a></li>
         </ul>
       </nav>
@@ -565,6 +610,7 @@
       </div>
 
       <div class="footer-links">
+        <a href="/compare/">Compare</a>
         <a href="/privacy/">Privacy Policy</a>
         <a href="/support/">Support</a>
         <a href="mailto:hello@pocketballroom.com">hello@pocketballroom.com</a>
